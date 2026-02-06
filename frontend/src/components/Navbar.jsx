@@ -86,11 +86,11 @@ export default function Navbar({ toggleMenu, cartCount, toggleCart }) {
                   <motion.img
                     src="/logo.jpg"
                     alt="AuraFit Logo"
-                    className="h-10 md:h-12 w-auto object-contain rounded-full"
+                    className="h-9 md:h-12 w-auto object-contain rounded-full"
                   />
                   <motion.span
                     style={{ color: logoColor }}
-                    className="text-xl md:text-2xl font-serif italic font-bold tracking-tighter"
+                    className="text-lg md:text-2xl font-serif italic font-bold tracking-tighter"
                   >
                     Aura <span className="font-sans font-black text-brand-primary not-italic">Fit</span>
                   </motion.span>

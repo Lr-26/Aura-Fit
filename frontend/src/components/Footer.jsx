@@ -36,7 +36,7 @@ export default function Footer() {
             <div className="absolute top-0 right-0 w-[40%] h-[40%] bg-brand-primary/5 rounded-full blur-[120px] pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-16 lg:gap-24">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 lg:gap-24">
 
                     {/* Brand Section */}
                     <div className="md:col-span-5 space-y-8">

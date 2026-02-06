@@ -61,23 +61,23 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            <motion.h1 variants={itemVariants} className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-serif text-brand-dark leading-[0.8] mb-6 md:mb-10 tracking-tighter italic">
+            <motion.h1 variants={itemVariants} className="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-serif text-brand-dark leading-[0.9] mb-4 md:mb-10 tracking-tighter italic">
               Aura <br />
               <span className="text-brand-primary not-italic font-sans font-black tracking-tighter block mt-1 md:mt-2">
                 Fit
               </span>
             </motion.h1>
 
-            <motion.p variants={itemVariants} className="text-base md:text-xl text-slate-500 max-w-lg mx-auto lg:mx-0 mb-8 md:mb-12 font-medium leading-relaxed px-4 lg:px-0">
+            <motion.p variants={itemVariants} className="text-sm md:text-xl text-slate-500 max-w-lg mx-auto lg:mx-0 mb-6 md:mb-12 font-medium leading-relaxed px-2 lg:px-0">
               Elevando tu energía a través del movimiento y el estilo. Ropa diseñada para tu mejor versión.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="flex flex-wrap justify-center lg:justify-start gap-4 md:gap-8">
+            <motion.div variants={itemVariants} className="flex flex-wrap justify-center lg:justify-start gap-3 md:gap-8">
               <motion.button
                 whileHover={{ scale: 1.05, backgroundColor: "#0f172a" }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => window.dispatchEvent(new CustomEvent('filter-products', { detail: 'all' }))}
-                className="bg-brand-primary text-white px-8 md:px-12 py-4 md:py-5 rounded-none font-black tracking-[0.1em] md:tracking-[0.2em] uppercase text-[10px] md:text-xs transition-all shadow-2xl shadow-brand-primary/30"
+                className="bg-brand-primary text-white px-6 md:px-12 py-3 md:py-5 rounded-none font-black tracking-[0.1em] md:tracking-[0.2em] uppercase text-[10px] md:text-xs transition-all shadow-2xl shadow-brand-primary/30"
               >
                 {t('hero.buyNow')}
               </motion.button>
@@ -93,7 +93,7 @@ export default function Hero() {
           >
             <motion.div
               style={{ y: y2 }}
-              className="relative z-10 w-full max-w-[320px] sm:max-w-md md:max-w-lg lg:max-w-none mx-auto aspect-[4/5] lg:h-[85vh] overflow-hidden rounded-[24px] md:rounded-[40px] shadow-[-20px_20px_40px_rgba(0,0,0,0.1)] lg:shadow-[-40px_40px_80px_rgba(0,0,0,0.15)] ring-1 ring-black/5"
+              className="relative z-10 w-full max-w-[280px] sm:max-w-md md:max-w-lg lg:max-w-none mx-auto aspect-[4/5] lg:h-[85vh] overflow-hidden rounded-[24px] md:rounded-[40px] shadow-[-20px_20px_40px_rgba(0,0,0,0.1)] lg:shadow-[-40px_40px_80px_rgba(0,0,0,0.15)] ring-1 ring-black/5"
             >
               <img
                 src="/src/assets/hero_aura.png"
@@ -103,11 +103,11 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-tr from-brand-dark/30 via-transparent to-white/10" />
             </motion.div>
 
-            {/* Floating Card */}
+            {/* Floating Card - Hidden on very small screens, visible on sm+ */}
             <motion.div
               animate={{ y: [0, -10, 0], rotate: [0, 1, 0] }}
               transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-6 -left-4 sm:-bottom-10 sm:-left-10 lg:-left-20 z-20 bg-white shadow-[0_16px_32px_rgba(0,0,0,0.08)] lg:shadow-[0_32px_64px_rgba(0,0,0,0.1)] p-5 md:p-10 rounded-2xl md:rounded-3xl border border-slate-100 max-w-[180px] md:max-w-[280px]"
+              className="hidden sm:block absolute -bottom-6 -left-4 sm:-bottom-10 sm:-left-10 lg:-left-20 z-20 bg-white shadow-[0_16px_32px_rgba(0,0,0,0.08)] lg:shadow-[0_32px_64px_rgba(0,0,0,0.1)] p-5 md:p-10 rounded-2xl md:rounded-3xl border border-slate-100 max-w-[180px] md:max-w-[280px]"
             >
               <div className="flex flex-col gap-2 md:gap-4">
                 <div className="flex -space-x-2 md:-space-x-3">

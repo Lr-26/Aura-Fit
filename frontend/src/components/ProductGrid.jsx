@@ -155,9 +155,9 @@ export default function ProductGrid({ onAddToCart }) {
                             <span className="h-[1px] w-12 bg-brand-primary" />
                             <span className="text-brand-accent font-black tracking-[0.4em] uppercase text-[10px]">{t('products.newSeason')}</span>
                         </div>
-                        <h2 className="text-6xl md:text-9xl font-serif italic text-white leading-none tracking-tighter">
+                        <h2 className="text-4xl sm:text-6xl md:text-9xl font-serif italic text-white leading-none tracking-tighter">
                             Essential <br />
-                            <span className="text-brand-primary not-italic font-sans font-black tracking-normal uppercase text-5xl md:text-8xl block mt-2">
+                            <span className="text-brand-primary not-italic font-sans font-black tracking-normal uppercase text-3xl sm:text-5xl md:text-8xl block mt-2">
                                 {viewMode === 'categories' ? 'COLLECTIONS' : t(`products.${selectedCategory === 'all' ? 'essentials' : selectedCategory}`).toUpperCase()}
                             </span>
                         </h2>
@@ -204,7 +204,7 @@ export default function ProductGrid({ onAddToCart }) {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ duration: 0.5 }}
-                            className="grid grid-cols-1 md:grid-cols-4 auto-rows-[45vh] gap-6"
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[45vh] gap-4 md:gap-6"
                         >
                             {categoryCards.map((cat, index) => (
                                 <motion.div
@@ -254,7 +254,7 @@ export default function ProductGrid({ onAddToCart }) {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ duration: 0.5 }}
-                            className="grid grid-cols-1 md:grid-cols-4 auto-rows-[45vh] gap-6"
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[45vh] gap-4 md:gap-6"
                         >
                             {filteredProducts.map((product, i) => (
                                 <motion.div

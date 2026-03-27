@@ -47,7 +47,7 @@ function App() {
     <AuthProvider>
       <NotificationProvider>
         <Router>
-          <div className="relative min-h-screen bg-slate-50 font-sans selection:bg-brand-primary selection:text-white overflow-x-hidden">
+          <div className="relative min-h-screen bg-brand-dark font-sans selection:bg-brand-primary selection:text-white overflow-x-hidden text-slate-200">
             <Routes>
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
@@ -70,7 +70,7 @@ function App() {
                     onUpdateQuantity={updateQuantity}
                   />
 
-                  <main className="bg-white">
+                  <main className="bg-brand-darker">
                     <Hero />
                     <Marquee />
                     <ProductGrid onAddToCart={addToCart} />

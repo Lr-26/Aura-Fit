@@ -24,7 +24,8 @@ export default function Login() {
             addNotification("Bienvenido a Aura Fit", "success", "Inicio de Sesión Exitoso");
             navigate('/');
         } else {
-            addNotification("Verifique sus credenciales e intente nuevamente.", "error", "Error de Autenticación");
+            console.error("Login Error:", res.error);
+            addNotification(res.error || "Verifique sus credenciales e intente nuevamente.", "error", "Error de Autenticación");
         }
         setLoading(false);
     };
@@ -60,11 +61,13 @@ export default function Login() {
                     transition={{ delay: 0.1 }}
                     className="bg-slate-900/50 backdrop-blur-xl py-8 px-4 shadow-2xl sm:rounded-3xl sm:px-10 border border-white/5"
                 >
-                    <form className="space-y-6" onSubmit={handleSubmit}>
+                    <form className="space-y-6" onSubmit={handleSubmit} autoComplete="off">
 
                         <InputField
                             label="Email"
                             type="email"
+                            name="login-email"
+                            autoComplete="off"
                             placeholder="tu@email.com"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -72,6 +75,8 @@ export default function Login() {
                         <InputField
                             label="Contraseña"
                             type="password"
+                            name="login-password"
+                            autoComplete="off"
                             placeholder="••••••••"
                             value={formData.password}
                             onChange={(e) => setFormData({ ...formData, password: e.target.value })}

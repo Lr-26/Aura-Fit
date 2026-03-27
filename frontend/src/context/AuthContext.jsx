@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const storedUser = localStorage.getItem('user');
+        const storedUser = localStorage.getItem('auraUser');
         if (storedUser) {
             setUser(JSON.parse(storedUser));
         }
@@ -20,50 +20,50 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (email, password) => {
         try {
-            const response = await fetch('http://localhost:5000/api/auth/login', {
+            const response = await fetch('/api/auth/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password }),
+                body: JSON.stringify({ email, password })
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.message || 'Login failed');
+                throw new Error(data.message || 'Credenciales incorrectas');
             }
 
-            localStorage.setItem('user', JSON.stringify(data));
             setUser(data);
+            localStorage.setItem('auraUser', JSON.stringify(data));
             return { success: true };
         } catch (error) {
             return { success: false, error: error.message };
         }
     };
 
-    const register = async (name, email, password) => {
+    const register = async (name, email, password, phone) => {
         try {
-            const response = await fetch('http://localhost:5000/api/auth/register', {
+            const response = await fetch('/api/auth/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email, password }),
+                body: JSON.stringify({ name, email, password, phone })
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.message || 'Registration failed');
+                throw new Error(data.message || 'Error al registrarse');
             }
 
-            localStorage.setItem('user', JSON.stringify(data));
             setUser(data);
+            localStorage.setItem('auraUser', JSON.stringify(data));
             return { success: true };
         } catch (error) {
             return { success: false, error: error.message };
         }
     };
 
-    const logout = () => {
-        localStorage.removeItem('user');
+    const logout = async () => {
+        localStorage.removeItem('auraUser');
         setUser(null);
     };
 

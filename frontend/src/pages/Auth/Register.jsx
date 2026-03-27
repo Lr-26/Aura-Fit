@@ -12,7 +12,7 @@ export default function Register() {
     const navigate = useNavigate();
     const { addNotification } = useNotification();
 
-    const [formData, setFormData] = useState({ name: '', email: '', password: '', confirmPassword: '' });
+    const [formData, setFormData] = useState({ name: '', email: '', password: '', confirmPassword: '', phone: '' });
     const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e) => {
@@ -29,6 +29,11 @@ export default function Register() {
             return;
         }
 
+        if (formData.password.length < 8) {
+            addNotification("La contraseña debe tener al menos 8 caracteres.", "error", "Contraseña Insegura");
+            return;
+        }
+
         if (formData.password !== formData.confirmPassword) {
             addNotification("Asegúrese de que ambas contraseñas coincidan.", "error", "Contraseñas no coinciden");
             return;
@@ -36,25 +41,18 @@ export default function Register() {
 
         setLoading(true);
 
-        const res = await register(formData.name, formData.email, formData.password);
+        const res = await register(formData.name, formData.email, formData.password, formData.phone);
         if (res.success) {
-            addNotification("Su cuenta ha sido creada correctamente. Bienvenido.", "success", "Registro Exitoso");
-            navigate('/');
+            if (res.session) {
+                addNotification("¡Bienvenido! Tu cuenta ha sido creada y has iniciado sesión.", "success", "Registro Exitoso");
+                navigate('/');
+            } else {
+                addNotification("Cuenta creada. Por favor, confirma tu email para poder entrar.", "info", "Confirmación Requerida");
+                navigate('/login');
+            }
         } else {
             console.error("Registration Error:", res.error);
-
-            let title = "Error en el Registro";
-            let msg = "No pudimos procesar su solicitud en este momento. Por favor, intente nuevamente.";
-
-            if (res.error === 'User already exists') {
-                title = "Cuenta Existente";
-                msg = "La dirección de correo electrónico proporcionada ya está asociada a una cuenta.";
-            } else if (res.error && res.error.includes('duplicate')) { // Fallback for raw DB errors
-                title = "Cuenta Existente";
-                msg = "La dirección de correo electrónico proporcionada ya está asociada a una cuenta.";
-            }
-
-            addNotification(msg, "error", title);
+            addNotification(res.error || "No pudimos procesar su solicitud en este momento.", "error", "Error en el Registro");
         }
         setLoading(false);
     };
@@ -68,9 +66,15 @@ export default function Register() {
             </div>
 
             <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-                <Link to="/" className="flex justify-center mb-6">
-                    <span className="text-3xl font-serif italic text-white">Aura <span className="text-brand-primary not-italic font-sans font-black">Fit</span></span>
+                <Link to="/" className="inline-flex items-center gap-2 mb-6 text-gray-400 hover:text-brand-primary transition-all group">
+                    <div className="p-2 rounded-full border border-white/5 bg-white/5 group-hover:border-brand-primary/30 group-hover:bg-brand-primary/10 transition-all">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em]">Regresar al inicio</span>
                 </Link>
+                <div className="flex justify-center mb-6">
+                   <span className="text-3xl font-serif italic text-white">Aura <span className="text-brand-primary not-italic font-sans font-black">Fit</span></span>
+                </div>
                 <motion.h2
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -90,11 +94,13 @@ export default function Register() {
                     transition={{ delay: 0.1 }}
                     className="bg-slate-900/50 backdrop-blur-xl py-8 px-4 shadow-2xl sm:rounded-3xl sm:px-10 border border-white/5"
                 >
-                    <form className="space-y-6" onSubmit={handleSubmit}>
+                    <form className="space-y-6" onSubmit={handleSubmit} autoComplete="off">
 
                         <InputField
                             label={t('auth.name', "Nombre y Apellido")}
                             type="text"
+                            name="full-name"
+                            autoComplete="off"
                             placeholder="Ej: Juan Pérez"
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -102,24 +108,43 @@ export default function Register() {
                         <InputField
                             label="Email"
                             type="email"
+                            name="user-email"
+                            autoComplete="off"
                             placeholder="tu@email.com"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         />
-                        <InputField
-                            label={t('auth.password', "Contraseña")}
-                            type="password"
-                            placeholder="••••••••"
-                            value={formData.password}
-                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        />
-                        <InputField
-                            label={t('auth.confirmPassword', "Confirmar Contraseña")}
-                            type="password"
-                            placeholder="••••••••"
-                            value={formData.confirmPassword}
-                            onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                        />
+                        <div className="grid grid-cols-1">
+                            <InputField
+                                label="Teléfono / Celular"
+                                type="tel"
+                                name="user-phone"
+                                autoComplete="off"
+                                placeholder="+54 9..."
+                                value={formData.phone}
+                                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                            />
+                        </div>
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <InputField
+                                label={t('auth.password', "Contraseña")}
+                                type="password"
+                                name="user-password"
+                                autoComplete="new-password"
+                                placeholder="••••••••"
+                                value={formData.password}
+                                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                            />
+                            <InputField
+                                label={t('auth.confirmPassword', "Confirmar Contraseña")}
+                                type="password"
+                                name="confirm-password"
+                                autoComplete="new-password"
+                                placeholder="••••••••"
+                                value={formData.confirmPassword}
+                                onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                            />
+                        </div>
 
                         <div>
                             <button

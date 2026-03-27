@@ -8,23 +8,33 @@ html {
 @theme {
   --font-sans: 'Inter', sans-serif;
 
-  --color-brand-dark: #0f172a;
+  --color-brand-dark: #0a0f1d;
+  --color-brand-darker: #05080f;
   --color-brand-primary: #3b82f6;
-  /* Blue from logo */
   --color-brand-accent: #f472b6;
-  /* Pink from logo */
   --color-brand-secondary: #94a3b8;
-
-  --color-pastel-blue: #eff6ff;
-  --color-pastel-pink: #fdf2f8;
-  --color-pastel-bg: #ffffff;
 
   --animate-spin-slow: spin 8s linear infinite;
 }
 
 @layer base {
   body {
-    @apply bg-pastel-bg text-slate-900 font-sans antialiased;
+    @apply bg-brand-dark text-slate-200 font-sans antialiased overflow-x-hidden;
+  }
+
+  /* Custom Professional Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #05080f; 
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b; 
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6; 
   }
 }
 
@@ -32,7 +42,6 @@ html {
   from {
     transform: rotate(0deg);
   }
-
   to {
     transform: rotate(360deg);
   }

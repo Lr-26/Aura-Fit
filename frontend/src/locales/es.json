@@ -64,5 +64,11 @@
     "confirmPassword": "Confirmar Contraseña",
     "logout": "Cerrar Sesión",
     "profile": "Perfil"
+  },
+  "sections": {
+    "collections": "COLECCIONES",
+    "auraClub": "Aura Club",
+    "newsletterDesc": "Únete para recibir ofertas exclusivas y novedades.",
+    "emailPlaceholder": "Tu email"
   }
 }

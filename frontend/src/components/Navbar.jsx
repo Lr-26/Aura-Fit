@@ -59,16 +59,17 @@ export default function Navbar({ toggleMenu, cartCount, toggleCart }) {
   ];
 
   // Derived styles for the new navbar structure
-  const logoColor = isScrolled ? "rgba(15, 23, 42, 1)" : "rgba(15, 23, 42, 1)";
-  const textColor = isScrolled ? "rgba(15, 23, 42, 1)" : "rgba(15, 23, 42, 1)";
+  const logoColor = "rgba(248, 250, 252, 1)";
+  const textColor = "rgba(248, 250, 252, 1)";
 
   return (
     <>
       <motion.nav
         style={isScrolled ? {
-          backgroundColor: "rgba(255, 255, 255, 0.8)",
-          backdropFilter: "blur(12px)",
-          borderBottom: "1px solid rgba(0,0,0,0.05)"
+          backgroundColor: "rgba(10, 15, 29, 0.85)",
+          backdropFilter: "blur(16px)",
+          borderBottom: "1px solid rgba(59, 130, 246, 0.2)",
+          boxShadow: "0 4px 30px rgba(0, 0, 0, 0.5)"
         } : {
           backgroundColor: "transparent",
           backdropFilter: "blur(0px)",
@@ -82,17 +83,20 @@ export default function Navbar({ toggleMenu, cartCount, toggleCart }) {
             {/* Logo */}
             <div className="flex-shrink-0 relative z-50">
               <Link to="/">
-                <div className="flex items-center gap-2">
-                  <motion.img
-                    src="/logo.jpg"
-                    alt="AuraFit Logo"
-                    className="h-9 md:h-12 w-auto object-contain rounded-full"
-                  />
+                <div className="flex items-center gap-3">
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-brand-primary/20 blur-md rounded-full"></div>
+                    <motion.img
+                      src="/logo.jpg"
+                      alt="AuraFit Logo"
+                      className="relative h-9 md:h-12 w-auto object-contain rounded-full border border-white/10"
+                    />
+                  </div>
                   <motion.span
                     style={{ color: logoColor }}
-                    className="text-lg md:text-2xl font-serif italic font-bold tracking-tighter"
+                    className="text-xl md:text-3xl font-serif italic font-bold tracking-tighter drop-shadow-md"
                   >
-                    Aura <span className="font-sans font-black text-brand-primary not-italic">Fit</span>
+                    Aura <span className="font-sans font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent not-italic">Fit</span>
                   </motion.span>
                 </div>
               </Link>
@@ -104,11 +108,11 @@ export default function Navbar({ toggleMenu, cartCount, toggleCart }) {
                 <button
                   key={link.name}
                   onClick={() => handleScrollTo(link.id)}
-                  className="text-sm font-bold uppercase tracking-widest hover:text-brand-primary transition-colors relative group"
+                  className="text-xs font-bold uppercase tracking-[0.2em] hover:text-brand-accent transition-colors relative group"
                   style={{ color: textColor }}
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-brand-primary transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-primary to-brand-accent transition-all duration-300 group-hover:w-full shadow-[0_0_10px_rgba(244,114,182,0.8)]" />
                 </button>
               ))}
             </div>
@@ -120,7 +124,7 @@ export default function Navbar({ toggleMenu, cartCount, toggleCart }) {
               <div className="relative">
                 <button
                   onClick={() => setLangMenuOpen(!langMenuOpen)}
-                  className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider transition-colors hover:text-brand-primary"
+                  className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-colors hover:text-brand-accent"
                   style={{ color: textColor }}
                 >
                   <Globe size={18} />
@@ -132,10 +136,10 @@ export default function Navbar({ toggleMenu, cartCount, toggleCart }) {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
-                      className="absolute top-full right-0 mt-4 bg-white rounded-2xl shadow-xl border border-slate-100 p-2 min-w-[120px] flex flex-col gap-1 overflow-hidden"
+                      className="absolute top-full right-0 mt-4 bg-[#0a0f1d]/95 backdrop-blur-xl rounded-xl shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-brand-primary/20 p-2 min-w-[120px] flex flex-col gap-1 overflow-hidden"
                     >
-                      <button onClick={() => changeLanguage('es')} className="text-left px-4 py-2 hover:bg-slate-50 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-700">Español</button>
-                      <button onClick={() => changeLanguage('en')} className="text-left px-4 py-2 hover:bg-slate-50 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-700">English</button>
+                      <button onClick={() => changeLanguage('es')} className="text-left px-4 py-2 hover:bg-brand-primary/10 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-200 transition-colors">Español</button>
+                      <button onClick={() => changeLanguage('en')} className="text-left px-4 py-2 hover:bg-brand-primary/10 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-200 transition-colors">English</button>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -143,52 +147,36 @@ export default function Navbar({ toggleMenu, cartCount, toggleCart }) {
 
 
               {/* User Auth */}
-              <div className="hidden md:block relative">
+              <div className="hidden md:block">
                 {user ? (
-                  <div className="relative">
-                    <button
-                      onClick={() => setUserMenuOpen(!userMenuOpen)}
-                      className="flex items-center gap-2 hover:text-brand-primary transition-colors font-bold text-sm tracking-wide"
-                      style={{ color: textColor }}
-                    >
-                      <span className="max-w-[100px] truncate">{user.name}</span>
-                      <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center">
-                        <User size={14} />
-                      </div>
-                    </button>
-                    <AnimatePresence>
-                      {userMenuOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 10 }}
-                          className="absolute top-full right-0 mt-4 bg-white rounded-2xl shadow-xl border border-slate-100 p-2 min-w-[200px] flex flex-col gap-1 z-50"
-                        >
-                          <div className="px-4 py-2 border-b border-slate-100">
-                            <p className="text-xs text-slate-400 font-medium">Conectado como</p>
-                            <p className="text-sm font-bold text-slate-800 truncate">{user.email}</p>
-                          </div>
-                          <button
-                            onClick={logout}
-                            className="text-left px-4 py-2 hover:bg-red-50 hover:text-red-500 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2 transition-colors"
-                          >
-                            <LogOut size={14} />
-                            {t('auth.logout', 'Cerrar Sesión')}
-                          </button>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={logout}
+                    className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#1e293b]/60 hover:bg-red-500/10 hover:text-red-400 border border-white/5 text-xs font-black uppercase tracking-widest transition-all"
+                  >
+                    <LogOut size={14} />
+                    {t('auth.logout', 'Salir')}
+                  </motion.button>
                 ) : (
-                  <Link to="/login">
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="px-6 py-2 rounded-full bg-slate-900 text-white text-xs font-bold uppercase tracking-widest hover:bg-brand-primary transition-colors shadow-lg"
-                    >
-                      {t('auth.signIn', 'Ingresar')}
-                    </motion.button>
-                  </Link>
+                  <div className="flex items-center gap-3">
+                    <Link to="/login" className="hidden sm:block">
+                      <button
+                        className="text-xs font-bold uppercase tracking-widest text-slate-300 hover:text-white transition-colors"
+                      >
+                        {t('auth.signIn', 'Ingresar')}
+                      </button>
+                    </Link>
+                    <Link to="/register">
+                      <motion.button
+                        whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(59,130,246,0.4)" }}
+                        whileTap={{ scale: 0.95 }}
+                        className="px-6 py-2.5 rounded-full bg-gradient-to-r from-brand-primary to-brand-accent text-white text-xs font-black uppercase tracking-widest hover:shadow-[0_0_20px_rgba(244,114,182,0.6)] transition-all shadow-lg border border-white/10"
+                      >
+                        {t('auth.register', 'Registrarse')}
+                      </motion.button>
+                    </Link>
+                  </div>
                 )}
               </div>
 

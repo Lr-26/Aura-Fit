@@ -9,7 +9,7 @@ const products = [
         name: 'Aura Leggings Flow',
         price: 89,
         category: 'yoga',
-        image: '/src/assets/aura_leggings_flow_1770172201964.png',
+        image: '/aura_leggings_flow_1770172201964.png',
         span: 'col-span-1 md:col-span-2 row-span-2'
     },
     {
@@ -17,7 +17,7 @@ const products = [
         name: 'Top Impact Rosa',
         price: 45,
         category: 'training',
-        image: '/src/assets/top_impact_rosa_1770172218257.png',
+        image: '/top_impact_rosa_1770172218257.png',
         span: 'col-span-1'
     },
     {
@@ -25,7 +25,7 @@ const products = [
         name: 'Hoodie Oversized',
         price: 110,
         category: 'lifestyle',
-        image: '/src/assets/hoodie_oversized_training_1770172234186.png',
+        image: '/hoodie_oversized_training_1770172234186.png',
         span: 'col-span-1'
     },
     {
@@ -33,7 +33,7 @@ const products = [
         name: 'Biker Short Core',
         price: 55,
         category: 'running',
-        image: '/src/assets/biker_shorts_active_1770172256837.png',
+        image: '/biker_shorts_active_1770172256837.png',
         span: 'col-span-1 md:col-span-2'
     },
     {
@@ -41,7 +41,7 @@ const products = [
         name: 'Yoga Mat Premium',
         price: 75,
         category: 'accessories',
-        image: '/src/assets/yoga_mat_premium_1770172275971.png',
+        image: '/yoga_mat_premium_1770172275971.png',
         span: 'col-span-1'
     },
     {
@@ -49,7 +49,7 @@ const products = [
         name: 'Sneakers Aura Elite',
         price: 150,
         category: 'footwear',
-        image: '/src/assets/sneakers_aura_elite_1770172292507.png',
+        image: '/sneakers_aura_elite_1770172292507.png',
         span: 'col-span-1'
     },
     // New Products
@@ -58,7 +58,7 @@ const products = [
         name: 'Zen Tank Top',
         price: 35,
         category: 'yoga',
-        image: '/src/assets/top_impact_rosa_1770172218257.png', // Reusing placeholder
+        image: '/top_impact_rosa_1770172218257.png', // Reusing placeholder
         span: 'col-span-1'
     },
     {
@@ -66,7 +66,7 @@ const products = [
         name: 'Pro Run Shorts',
         price: 48,
         category: 'running',
-        image: '/src/assets/biker_shorts_active_1770172256837.png', // Reusing placeholder
+        image: '/biker_shorts_active_1770172256837.png', // Reusing placeholder
         span: 'col-span-1'
     },
     {
@@ -74,7 +74,7 @@ const products = [
         name: 'Resistance Bands',
         price: 25,
         category: 'accessories',
-        image: '/src/assets/yoga_mat_premium_1770172275971.png', // Reusing placeholder
+        image: '/yoga_mat_premium_1770172275971.png', // Reusing placeholder
         span: 'col-span-1'
     },
     {
@@ -82,7 +82,7 @@ const products = [
         name: 'Cross Training Shoes',
         price: 130,
         category: 'footwear',
-        image: '/src/assets/sneakers_aura_elite_1770172292507.png', // Reusing placeholder
+        image: '/sneakers_aura_elite_1770172292507.png', // Reusing placeholder
         span: 'col-span-1'
     }
 ];
@@ -128,12 +128,12 @@ export default function ProductGrid({ onAddToCart }) {
 
     // Categories to display as cards
     const categoryCards = [
-        { id: 'training', name: t('products.training'), image: '/src/assets/top_impact_rosa_1770172218257.png', span: 'col-span-1 md:col-span-2 row-span-2' },
-        { id: 'accessories', name: t('products.accessories'), image: '/src/assets/yoga_mat_premium_1770172275971.png', span: 'col-span-1' },
-        { id: 'yoga', name: t('products.yoga'), image: '/src/assets/aura_leggings_flow_1770172201964.png', span: 'col-span-1' },
-        { id: 'running', name: t('products.running'), image: '/src/assets/biker_shorts_active_1770172256837.png', span: 'col-span-1 md:col-span-2' },
-        { id: 'footwear', name: t('products.footwear'), image: '/src/assets/sneakers_aura_elite_1770172292507.png', span: 'col-span-1' },
-        { id: 'lifestyle', name: t('products.lifestyle'), image: '/src/assets/hoodie_oversized_training_1770172234186.png', span: 'col-span-1' },
+        { id: 'training', name: t('products.training'), image: '/top_impact_rosa_1770172218257.png', span: 'col-span-1 md:col-span-2 row-span-2' },
+        { id: 'accessories', name: t('products.accessories'), image: '/yoga_mat_premium_1770172275971.png', span: 'col-span-1' },
+        { id: 'yoga', name: t('products.yoga'), image: '/aura_leggings_flow_1770172201964.png', span: 'col-span-1' },
+        { id: 'running', name: t('products.running'), image: '/biker_shorts_active_1770172256837.png', span: 'col-span-1 md:col-span-2' },
+        { id: 'footwear', name: t('products.footwear'), image: '/sneakers_aura_elite_1770172292507.png', span: 'col-span-1' },
+        { id: 'lifestyle', name: t('products.lifestyle'), image: '/hoodie_oversized_training_1770172234186.png', span: 'col-span-1' },
     ];
 
     const [selectedProduct, setSelectedProduct] = useState(null);

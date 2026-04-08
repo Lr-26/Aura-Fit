@@ -97,7 +97,7 @@ export default function Hero() {
               className="relative z-10 w-full max-w-[280px] sm:max-w-md md:max-w-lg lg:max-w-none mx-auto aspect-[4/5] lg:h-[85vh] overflow-hidden rounded-[24px] md:rounded-[40px] shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/5"
             >
               <img
-                src="/src/assets/hero_aura.png"
+                src="/hero_aura.png"
                 alt="Aura Fit Lifestyle"
                 className="w-full h-full object-cover mix-blend-lighten opacity-90 brightness-110 contrast-125"
               />
